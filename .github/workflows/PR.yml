@@ -23,6 +23,10 @@ jobs:
           fallback-base-ref: master
           fallback-fetch-all: true
 
+      # TEMPORARY, fork-only: bioconda-utils needs a remote pointing at bioconda/bioconda-recipes
+      - name: Add bioconda remote (fork-only, temporary)
+        run: git remote add upstream https://github.com/bioconda/bioconda-recipes.git
+
       - name: set path
         run: echo "/opt/mambaforge/bin" >> $GITHUB_PATH
 
@@ -106,6 +110,10 @@ jobs:
           head-ref: ${{ github.sha }}
           fallback-base-ref: master
           fallback-fetch-all: true
+
+      # TEMPORARY, fork-only: bioconda-utils needs a remote pointing at bioconda/bioconda-recipes
+      - name: Add bioconda remote (fork-only, temporary)
+        run: git remote add upstream https://github.com/bioconda/bioconda-recipes.git
 
       - name: set path
         run: echo "/opt/mambaforge/bin" >> $GITHUB_PATH
@@ -210,6 +218,10 @@ jobs:
           head-ref: ${{ github.sha }}
           fallback-base-ref: master
           fallback-fetch-all: true
+
+      # TEMPORARY, fork-only: bioconda-utils needs a remote pointing at bioconda/bioconda-recipes
+      - name: Add bioconda remote (fork-only, temporary)
+        run: git remote add upstream https://github.com/bioconda/bioconda-recipes.git
 
       - name: set path
         run: echo "/opt/mambaforge/bin" >> $GITHUB_PATH
