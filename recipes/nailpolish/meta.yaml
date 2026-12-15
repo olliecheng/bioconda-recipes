@@ -1,0 +1,54 @@
+{% set name = "nailpolish" %}
+{% set version = "0.2.3" %}
+{% set spoa_rs_commit = "33aa4dffb5b38a8719b5fded5cea7015b3427468" %}
+{% set spoa_commit = "cdabb72a25f07cab7d71549a17a1fccf5f283279" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  - url: https://github.com/DavidsonGroup/nailpolish/archive/refs/tags/v{{ version }}.tar.gz
+    sha256: f987ceb3a83846989684b4ffa02ffed804ac8235c8bc35f46cee2b17c12127b8
+  # git submodules are not included in GitHub release tarballs, so fetch them
+  # at the commits pinned by v{{ version }}
+  - url: https://github.com/olliecheng/spoa-rs/archive/{{ spoa_rs_commit }}.tar.gz
+    sha256: 93c4cbfdff867f3510216fae5d16aff72ef90ee0d5cb3112d500e4cdaf5305c7
+    folder: deps/spoa-rs
+  - url: https://github.com/olliecheng/spoa/archive/{{ spoa_commit }}.tar.gz
+    sha256: ae1a83682e130f5adb7a9838abc3e8c45e1f7e4d6c3655c8cdaa516206417925
+    folder: deps/spoa-rs/spoa-sys/spoa
+
+build:
+  number: 0
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x.x") }}
+
+requirements:
+  build:
+    - {{ compiler('rust') }}
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - {{ stdlib('c') }}
+    - cmake
+    - make
+    - cargo-bundle-licenses
+
+test:
+  commands:
+    - nailpolish --help
+
+about:
+  home: https://github.com/DavidsonGroup/nailpolish
+  license: MIT
+  license_family: MIT
+  license_file:
+    - license
+    - THIRDPARTY.yml
+  summary: "Improves the accuracy of sequencing data by error correcting PCR duplicates."
+  dev_url: https://github.com/DavidsonGroup/nailpolish
+  doc_url: https://davidsongroup.github.io/nailpolish/
+
+extra:
+  recipe-maintainers:
+    - olliecheng
